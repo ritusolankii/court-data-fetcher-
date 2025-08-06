@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Case Details</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 50px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            color: #333;
+        }
+        .card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            width: 500px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        a {
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <h1>Case Details</h1>
+    <div class="card">
+        <ul>
+            <li><strong>Case Type:</strong> {{ data.case_type }}</li>
+            <li><strong>Case Number:</strong> {{ data.case_number }}</li>
+            <li><strong>Filing Year:</strong> {{ data.filing_year }}</li>
+            <li><strong>Parties:</strong> {{ data.parties }}</li>
+            <li><strong>Filing Date:</strong> {{ data.filing_date }}</li>
+            <li><strong>Next Hearing:</strong> {{ data.next_hearing }}</li>
+            <li><strong>Latest Order:</strong>
+                <a href="{{ data.latest_order_pdf }}" target="_blank">Download PDF</a>
+            </li>
+        </ul>
+        <br>
+        <a href="/">🔙 Search Another Case</a>
+    </div>
+</body>
+</html>

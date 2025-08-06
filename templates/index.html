@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Court Data Fetcher</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 50px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+        }
+        form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            width: 400px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input, label {
+            display: block;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        input[type="submit"] {
+            width: auto;
+            background: #007bff;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>Search Court Case</h1>
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+    <form method="POST">
+        <label>Case Type:</label>
+        <input type="text" name="case_type" placeholder="e.g. WP" required>
+
+        <label>Case Number:</label>
+        <input type="text" name="case_number" placeholder="e.g. 1234" required>
+
+        <label>Filing Year:</label>
+        <input type="text" name="filing_year" placeholder="e.g. 2023" required>
+
+        <input type="submit" value="Search">
+    </form>
+</body>
+</html>
